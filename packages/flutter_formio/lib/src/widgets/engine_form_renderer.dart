@@ -682,6 +682,7 @@ class _EngineFormRendererState extends State<EngineFormRenderer> {
             cb.buildField(_scope, raw, path, control, showLabel: showLabel),
         setActions: (actions) => _setActions(path, actions),
         releaseActions: (actions) => _setActions(path, null, only: actions),
+        hasErrorWithin: (childRaw) => _subtreeHasVisibleError(childRaw, path),
       );
 
   /// Components claim the bar while they build or are disposed, when this

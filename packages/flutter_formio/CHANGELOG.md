@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `FormioFieldContext.errorAt(path)` reads the displayed error at any other
+  path, and `FormioFieldContext.hasErrorWithin(raw)` tells whether a child
+  component or anything inside it shows one, so a composite component can
+  reveal a child it keeps off screen.
+
 ## [3.0.0] - 2026-08-10
 
 Major release. Form logic is now delegated to Form.io's own `@formio/core`

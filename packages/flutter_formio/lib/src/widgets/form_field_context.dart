@@ -59,6 +59,7 @@ class FormioFieldContext {
     required Widget Function(Widget control, {bool showLabel}) chrome,
     required void Function(WidgetBuilder? actions) setActions,
     required void Function(WidgetBuilder actions) releaseActions,
+    bool Function(Map<String, dynamic> raw)? hasErrorWithin,
   })  : _data = data,
         _read = read,
         _write = write,
@@ -69,7 +70,8 @@ class FormioFieldContext {
         _builtin = builtin,
         _chrome = chrome,
         _setActions = setActions,
-        _releaseActions = releaseActions;
+        _releaseActions = releaseActions,
+        _hasErrorWithin = hasErrorWithin ?? _noErrors;
 
   /// The build context of the renderer.
   final BuildContext context;
@@ -96,6 +98,9 @@ class FormioFieldContext {
   final Widget Function(Widget control, {bool showLabel}) _chrome;
   final void Function(WidgetBuilder? actions) _setActions;
   final void Function(WidgetBuilder actions) _releaseActions;
+  final bool Function(Map<String, dynamic> raw) _hasErrorWithin;
+
+  static bool _noErrors(Map<String, dynamic> raw) => false;
 
   /// This field's current value in the (post-engine) submission data.
   dynamic get value => _read(path);
@@ -123,6 +128,20 @@ class FormioFieldContext {
   /// The validation error to display for this field, or null. Already gated by
   /// the renderer's touched/submitted policy, so you can render it directly.
   FormLogicError? get error => _errorFor(path);
+
+  /// The validation error to display at any other absolute [otherPath], or
+  /// null. Gated like [error].
+  FormLogicError? errorAt(String otherPath) => _errorFor(otherPath);
+
+  /// Whether [raw], one of [component]'s `components`, or anything nested in
+  /// it shows a validation error. Gated like [error]/
+  ///
+  /// For a composite component that keeps some children off screen (collapsed
+  /// or paged): their errors still block submit, so it can reveal the child
+  /// that needs fixing. Walks the subtree the way [child] renders it, so it
+  /// agrees with what the children show. A context built without a renderer,
+  /// as in a test, reports none.
+  bool hasErrorWithin(Map<String, dynamic> raw) => _hasErrorWithin(raw);
 
   /// A persistent [TextEditingController] keyed by this field's path. Survives
   /// rebuilds; disposed by the renderer.
