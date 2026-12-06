@@ -7,12 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-06
+
 ### Added
 
+- Custom components can replace the form's Submit button with their own
+  actions, for example a wizard's Next button:
+  `FormioFieldContext.setActions` and `releaseActions`.
 - `FormioFieldContext.errorAt(path)` reads the displayed error at any other
   path, and `FormioFieldContext.hasErrorWithin(raw)` tells whether a child
   component or anything inside it shows one, so a composite component can
   reveal a child it keeps off screen.
+- Semantics identifiers on the renderer's controls for UI test tools such as
+  Maestro: the Submit button (`formio_submit`), tabs, select options and the
+  option picker, radio, select boxes and survey options, datagrid add and
+  remove buttons and data table rows, data map, address and day inputs, file
+  upload, signature pad and sketchpad, and dynamic wizard controls.
+- Identifiers are built from the component's data path, so each datagrid row,
+  container or wizard entry gets its own, and are limited to
+  `[A-Za-z0-9_]` so a regex match finds them literally (`grid[0].choice` is
+  spelled `formio_grid_row0_choice`). `formioSemanticsId`, `formioIdSegment`
+  and `FormioSemanticsScope` are exported, so a custom component can build
+  identifiers that match.
+- `FormioTheme.requiredSuffixColor` for the required asterisk, defaulting to
+  the theme's error colour.
+
+### Changed
+
+- `@formio/core` updated to 2.5.4.
+- Floating labels use the form's accent colour.
+
+### Fixed
+
+- Signature fields did not render.
+- Tappable children of a themed section card (checkbox, radio and select boxes
+  tiles) lost their background and ink splash behind the card's fill, and
+  Flutter reported it as an error in debug builds.
 
 ## [3.0.0] - 2026-08-10
 
